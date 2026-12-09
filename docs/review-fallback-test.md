@@ -1,4 +1,3 @@
 # Invalid samples
 
-The `invalid/` folder holds four deliberately malformed files for testing parser error handling: a JSON file with a trailing comma (and a `//` comment, which JSON also forbids), an XML file with mismatched tags, a YAML file intended to be invalid, and a `.dna` file containing plain garbage text instead of sequence data. Only three of the four actually fail to parse: the YAML file's missing colon makes `age 30` fold into the previous value, so a parser loads it without error as `{'name': 'Alice age 30'}`.
-Each file is tiny and self-describing, with an inline comment or message naming the defect it carries.
+The `invalid/` folder holds four deliberately malformed sample files for testing parser error handling: a JSON file with a trailing comma and a `//` comment, an XML file with mismatched tags, a YAML file with a missing colon, and a `.dna` file holding garbage text instead of sequence data. Only the JSON, XML and `.dna` files actually fail to parse; the YAML file's indented `age 30` folds into the previous value, so a parser loads it without error as `{'name': 'Alice age 30'}`.
